@@ -32,7 +32,7 @@ module SolidusPaypalCommercePlatform
         preferred_client_id: api_credentials.client_id,
         preferred_client_secret: api_credentials.client_secret,
         preferred_test_mode: SolidusPaypalCommercePlatform.config.env.sandbox?,
-        available_to_admin: false,
+        available_to_admin: false
       }
     end
 
@@ -40,7 +40,7 @@ module SolidusPaypalCommercePlatform
       @api_credentials ||= SolidusPaypalCommercePlatform::Client.fetch_api_credentials(
         auth_code: params.fetch(:authCode),
         client_id: params.fetch(:sharedId),
-        nonce: params.fetch(:nonce),
+        nonce: params.fetch(:nonce)
       )
     end
   end

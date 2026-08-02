@@ -50,8 +50,8 @@ RSpec.describe UserSessionsController, type: :controller do
 
         it 'does not assign completed orders' do
           order = create(:order, email: user.email, guest_token: 'ABC',
-                         user_id: nil, created_by_id: nil,
-                         completed_at: 1.minute.ago)
+                                 user_id: nil, created_by_id: nil,
+                                 completed_at: 1.minute.ago)
           subject
 
           order.reload

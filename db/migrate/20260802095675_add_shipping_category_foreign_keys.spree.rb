@@ -2,7 +2,7 @@
 
 # This migration comes from spree (originally 20250605105424)
 class AddShippingCategoryForeignKeys < ActiveRecord::Migration[7.0]
-  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException]
+  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException].freeze
 
   def change
     # Uncomment the following code to remove orphaned records if the following code fails
@@ -31,7 +31,8 @@ class AddShippingCategoryForeignKeys < ActiveRecord::Migration[7.0]
     #   Spree::ShippingMethodCategory.left_joins(:shipping_category).where(spree_shipping_categories: { id: nil }).delete_all
     # end
     begin
-      add_foreign_key :spree_shipping_method_categories, :spree_shipping_methods, column: :shipping_method_id, null: false
+      add_foreign_key :spree_shipping_method_categories, :spree_shipping_methods, column: :shipping_method_id,
+                                                                                  null: false
     rescue ActiveRecord::StatementInvalid => e
       if e.cause.class.name.in?(FOREIGN_KEY_VIOLATION_ERRORS)
         say <<~MSG
@@ -51,7 +52,8 @@ class AddShippingCategoryForeignKeys < ActiveRecord::Migration[7.0]
     #   Spree::ShippingMethodCategory.left_joins(:shipping_method).where(spree_shipping_methods: { id: nil }).delete_all
     # end
     begin
-      add_foreign_key :spree_shipping_method_categories, :spree_shipping_categories, column: :shipping_category_id, null: false
+      add_foreign_key :spree_shipping_method_categories, :spree_shipping_categories, column: :shipping_category_id,
+                                                                                     null: false
     rescue ActiveRecord::StatementInvalid => e
       if e.cause.class.name.in?(FOREIGN_KEY_VIOLATION_ERRORS)
         say <<~MSG
@@ -68,7 +70,9 @@ class AddShippingCategoryForeignKeys < ActiveRecord::Migration[7.0]
 
   def down
     remove_foreign_key :spree_products, :spree_shipping_categories, column: :shipping_category_id, null: false
-    remove_foreign_key :spree_shipping_method_categories, :spree_shipping_methods, column: :shipping_method_id, null: false
-    remove_foreign_key :spree_shipping_method_categories, :spree_shipping_categories, column: :shipping_category_id, null: false
+    remove_foreign_key :spree_shipping_method_categories, :spree_shipping_methods, column: :shipping_method_id,
+                                                                                   null: false
+    remove_foreign_key :spree_shipping_method_categories, :spree_shipping_categories, column: :shipping_category_id,
+                                                                                      null: false
   end
 end

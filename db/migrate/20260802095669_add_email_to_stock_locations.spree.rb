@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # This migration comes from spree (originally 20250508145917)
 class AddEmailToStockLocations < ActiveRecord::Migration[7.0]
   def change

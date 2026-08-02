@@ -3,7 +3,8 @@
 # This migration comes from solidus_legacy_promotions_engine (originally 20180328172631)
 class AddJoinCharactersToPromotionCodeBatch < ActiveRecord::Migration[5.1]
   def change
-    unless column_exists?(:spree_promotion_code_batches, :join_characters)
+    return if column_exists?(:spree_promotion_code_batches, :join_characters)
+
       add_column(
         :spree_promotion_code_batches,
         :join_characters,
@@ -11,6 +12,5 @@ class AddJoinCharactersToPromotionCodeBatch < ActiveRecord::Migration[5.1]
         null: false,
         default: "_"
       )
-    end
   end
 end

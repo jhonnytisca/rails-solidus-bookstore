@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # This migration comes from solidus_stripe (originally 20230308122414)
 class CreateSolidusStripeSlugEntries < ActiveRecord::Migration[5.2]
   def change

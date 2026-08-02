@@ -16,7 +16,8 @@ RSpec.describe UsersController, type: :controller do
 
   context '#create' do
     it 'creates a new user' do
-      post :create, params: { user: { email: 'foobar@example.com', password: 'foobar123', password_confirmation: 'foobar123' } }
+      post :create,
+           params: { user: { email: 'foobar@example.com', password: 'foobar123', password_confirmation: 'foobar123' } }
       expect(assigns[:user].new_record?).to be false
     end
   end
@@ -74,7 +75,7 @@ RSpec.describe UsersController, type: :controller do
     end
 
     it 'does not update roles' do
-      put :update, params: { user: { spree_role_ids: [role.id] } }
+      put :update, params: { user: { spree_role_ids: [ role.id ] } }
       expect(assigns[:user].spree_roles).to_not include role
     end
   end

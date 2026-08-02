@@ -2,7 +2,7 @@
 
 # This migration comes from spree (originally 20250708120317)
 class AddAdjustmentReasonForeignKeys < ActiveRecord::Migration[7.0]
-  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException]
+  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException].freeze
 
   def up
     # Uncomment the following code to remove orphaned records if this migration fails
@@ -11,7 +11,8 @@ class AddAdjustmentReasonForeignKeys < ActiveRecord::Migration[7.0]
     #   Spree::Adjustment.where.not(adjustment_reason_id: nil).left_joins(:adjustment_reason).where(spree_adjustment_reasons: { id: nil }).update_all(adjustment_reason_id: nil)
     # end
 
-    add_foreign_key :spree_adjustments, :spree_adjustment_reasons, column: :adjustment_reason_id, null: true, on_delete: :restrict
+    add_foreign_key :spree_adjustments, :spree_adjustment_reasons, column: :adjustment_reason_id, null: true,
+                                                                   on_delete: :restrict
   rescue ActiveRecord::StatementInvalid => e
     if e.cause.class.name.in?(FOREIGN_KEY_VIOLATION_ERRORS)
       say <<~MSG
@@ -26,6 +27,7 @@ class AddAdjustmentReasonForeignKeys < ActiveRecord::Migration[7.0]
   end
 
   def down
-    remove_foreign_key :spree_adjustments, :spree_adjustment_reasons, column: :adjustment_reason_id, null: true, on_delete: :restrict
+    remove_foreign_key :spree_adjustments, :spree_adjustment_reasons, column: :adjustment_reason_id, null: true,
+                                                                      on_delete: :restrict
   end
 end

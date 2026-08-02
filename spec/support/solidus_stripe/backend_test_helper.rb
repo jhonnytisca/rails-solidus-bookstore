@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-module SolidusStripe::BackendTestHelper
+module SolidusStripe
+  module BackendTestHelper
   def create_payment_method(setup_future_usage: 'off_session', auto_capture: false)
     @payment_method = create(
       :solidus_stripe_payment_method,
@@ -27,14 +28,14 @@ module SolidusStripe::BackendTestHelper
   def create_stripe_payment_method(card_number)
     payment_method.gateway.request do
       Stripe::PaymentMethod.create({
-        type: 'card',
-        card: {
-          number: card_number,
-          exp_month: 12,
-          exp_year: (Time.zone.now.year + 1),
-          cvc: '123',
-        },
-      })
+                                     type: 'card',
+                                     card: {
+                                       number: card_number,
+                                       exp_month: 12,
+                                       exp_year: (Time.zone.now.year + 1),
+                                       cvc: '123'
+                                     }
+                                   })
     end
   end
 
@@ -87,11 +88,11 @@ module SolidusStripe::BackendTestHelper
     stripe_payment_intent = create_stripe_payment_intent(stripe_payment_method.id)
 
     create(:solidus_stripe_payment,
-      :authorized,
-      order: order,
-      response_code: stripe_payment_intent.id,
-      stripe_payment_method_id: stripe_payment_method.id,
-      payment_method: payment_method)
+           :authorized,
+           order: order,
+           response_code: stripe_payment_intent.id,
+           stripe_payment_method_id: stripe_payment_method.id,
+           payment_method: payment_method)
   end
 
   def create_captured_payment(card_number: '4242424242424242')
@@ -189,5 +190,6 @@ module SolidusStripe::BackendTestHelper
   def expects_payment_to_have_correct_capture_amount_on_stripe(payment, amount)
     stripe_payment_intent = fetch_stripe_payment_intent(payment)
     expect(stripe_payment_intent.amount_received).to eq(amount.to_money.fractional)
+  end
   end
 end

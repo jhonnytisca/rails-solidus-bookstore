@@ -46,7 +46,7 @@ RSpec.describe 'Visiting Products', type: :system do
 
     it 'returns the correct title when displaying a single product' do
       click_link hoodie.name
-      expect(page).to have_title('Solidus hoodie - ' + store_name)
+      expect(page).to have_title("Solidus hoodie - #{store_name}")
       within('h1') do
         expect(page).to have_content('Solidus hoodie')
       end
@@ -77,7 +77,7 @@ RSpec.describe 'Visiting Products', type: :system do
     it 'uses product name in title when meta_title set to empty string' do
       hoodie.update meta_title: ''
       click_link hoodie.name
-      expect(page).to have_title('Solidus hoodie - ' + store_name)
+      expect(page).to have_title("Solidus hoodie - #{store_name}")
     end
   end
 
@@ -208,7 +208,7 @@ RSpec.describe 'Visiting Products', type: :system do
     product_names = page.all('ul.products-grid li a').map(&:text).flatten.reject(&:blank?).sort
 
     expect(product_names)
-      .to eq(['Solidus canvas tote bag'])
+      .to eq([ 'Solidus canvas tote bag' ])
   end
 
   it 'lists products without a price' do

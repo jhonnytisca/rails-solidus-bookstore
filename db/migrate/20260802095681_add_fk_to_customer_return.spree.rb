@@ -1,8 +1,10 @@
+# frozen_string_literal: true
+
 # This migration comes from spree (originally 20250726220709)
 # frozent_string_literal: true
 #
 class AddFkToCustomerReturn < ActiveRecord::Migration[7.0]
-  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException]
+  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException].freeze
 
   def up
     # Uncomment the following code to remove orphaned records if this migration fails
@@ -11,7 +13,8 @@ class AddFkToCustomerReturn < ActiveRecord::Migration[7.0]
     #   Spree::CustomerReturn.where.not(stock_location_id: nil).left_joins(:stock_location).where(spree_stock_locations: { id: nil }).delete_all
     # end
 
-    add_foreign_key :spree_customer_returns, :spree_stock_locations, column: :stock_location_id, null: false, on_delete: :restrict
+    add_foreign_key :spree_customer_returns, :spree_stock_locations, column: :stock_location_id, null: false,
+                                                                     on_delete: :restrict
   rescue ActiveRecord::StatementInvalid => e
     if e.cause.class.name.in?(FOREIGN_KEY_VIOLATION_ERRORS)
       say <<~MSG
@@ -26,6 +29,7 @@ class AddFkToCustomerReturn < ActiveRecord::Migration[7.0]
   end
 
   def down
-    remove_foreign_key :spree_customer_returns, :spree_stock_locations, column: :stock_location_id, null: false, on_delete: :restrict
+    remove_foreign_key :spree_customer_returns, :spree_stock_locations, column: :stock_location_id, null: false,
+                                                                        on_delete: :restrict
   end
 end

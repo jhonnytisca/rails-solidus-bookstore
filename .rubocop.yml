@@ -6,3 +6,19 @@ inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 # # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
 # Layout/SpaceInsideArrayLiteralBrackets:
 #   Enabled: false
+
+
+Layout:
+  Enabled: true
+
+Layout/LineLength:
+  Exclude:
+    - "db/migrate/**/*"
+    - "spec/**/*"
+    - "config/initializers/devise.rb"
+
+Style:
+  Enabled: true
+
+Style/Documentation:
+  Enabled: false

@@ -5,7 +5,7 @@ require 'solidus_starter_frontend_spec_helper'
 RSpec.describe Spree::BaseController, type: :controller do
   describe '#unauthorized_redirect' do
     controller(described_class) do
-      def index; authorize!(:read, :something); end
+      def index = authorize!(:read, :something)
     end
 
     before do

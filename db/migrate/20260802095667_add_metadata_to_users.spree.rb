@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # This migration comes from spree (originally 20250221152004)
 class AddMetadataToUsers < ActiveRecord::Migration[7.0]
   def change

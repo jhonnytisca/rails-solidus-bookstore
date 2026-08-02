@@ -28,8 +28,8 @@ class AddResetPasswordTokenIndexToSpreeUsers < ActiveRecord::Migration[4.2]
   end
 
   def down
-    if custom_index_exists?
+    return unless custom_index_exists?
+
       remove_index :spree_users, name: custom_index_name
-    end
   end
 end

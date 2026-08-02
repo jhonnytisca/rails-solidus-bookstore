@@ -20,7 +20,7 @@ RSpec.describe UserMailer, type: :mailer do
       context 'subject includes' do
         it 'translated devise instructions' do
           expect(@message.subject).to include(
-            I18n.t(:subject, scope: [:devise, :mailer, :reset_password_instructions])
+            I18n.t(:subject, scope: %i[devise mailer reset_password_instructions])
           )
         end
 
@@ -38,9 +38,9 @@ RSpec.describe UserMailer, type: :mailer do
 
     describe 'legacy support for User object' do
       it 'sends an email' do
-        expect {
+        expect do
           described_class.reset_password_instructions(user, 'token goes here').deliver_now
-        }.to change(ActionMailer::Base.deliveries, :size).by(1)
+        end.to change(ActionMailer::Base.deliveries, :size).by(1)
       end
     end
   end

@@ -2,7 +2,7 @@
 
 # This migration comes from spree (originally 20250709073151)
 class AddCountryForeignKeys < ActiveRecord::Migration[7.0]
-  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException]
+  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException].freeze
 
   def up
     # Uncomment the following code to remove orphaned records if this migration fails
@@ -53,7 +53,8 @@ class AddCountryForeignKeys < ActiveRecord::Migration[7.0]
     # end
 
     begin
-      add_foreign_key :spree_prices, :spree_countries, column: :country_iso, primary_key: :iso, null: true, on_delete: :restrict
+      add_foreign_key :spree_prices, :spree_countries, column: :country_iso, primary_key: :iso, null: true,
+                                                       on_delete: :restrict
     rescue ActiveRecord::StatementInvalid => e
       if e.cause.class.name.in?(FOREIGN_KEY_VIOLATION_ERRORS)
         say <<~MSG

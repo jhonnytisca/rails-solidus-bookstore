@@ -7,16 +7,14 @@ class UsersController < StoreController
 
   def show
     load_object
-    @orders = @user.orders.complete.order('completed_at desc')
+    @orders = @user.orders.complete.order("completed_at desc")
   end
 
   def create
     @user = Spree::User.new(user_params)
     if @user.save
 
-      if current_order
-        session[:guest_token] = nil
-      end
+      session[:guest_token] = nil if current_order
 
       redirect_back_or_default(root_url)
     else
@@ -42,7 +40,7 @@ class UsersController < StoreController
           bypass_sign_in(@user)
         end
       end
-      redirect_to redirect_url, notice: I18n.t('spree.account_updated')
+      redirect_to redirect_url, notice: I18n.t("spree.account_updated")
     else
       render :edit
     end
@@ -55,7 +53,7 @@ class UsersController < StoreController
   private
 
   def user_params
-    params.require(:user).permit(Spree::PermittedAttributes.user_attributes | [:email])
+    params.require(:user).permit(Spree::PermittedAttributes.user_attributes | [ :email ])
   end
 
   def load_object
@@ -64,6 +62,6 @@ class UsersController < StoreController
   end
 
   def accurate_title
-    I18n.t('spree.my_account')
+    I18n.t("spree.my_account")
   end
 end

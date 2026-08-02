@@ -7,7 +7,8 @@ class CouponCodesController < StoreController
   def create
     authorize! :update, @order, cookies.signed[:guest_token]
 
-    if params[:coupon_code].present?
+    return unless params[:coupon_code].present?
+
       @order.coupon_code = params[:coupon_code]
       handler = Spree::Config.promotions.coupon_code_handler_class.new(@order).apply
 
@@ -22,7 +23,6 @@ class CouponCodesController < StoreController
           redirect_back fallback_location: cart_path
         end
       end
-    end
   end
 
   private

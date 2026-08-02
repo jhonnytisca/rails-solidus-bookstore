@@ -3,7 +3,7 @@
 require 'solidus_starter_frontend_spec_helper'
 
 RSpec.feature 'Checkout', :js, type: :system do
-  include  SolidusStarterFrontend::System::CheckoutHelpers
+  include SolidusStarterFrontend::System::CheckoutHelpers
 
   given!(:store) { create(:store) }
   given!(:country) { create(:country, name: 'United States', states_required: true) }
@@ -17,7 +17,7 @@ RSpec.feature 'Checkout', :js, type: :system do
 
   given!(:zone)    { create(:zone) }
   given!(:address) { create(:address) }
-  given!(:payment_method){ create :check_payment_method }
+  given!(:payment_method) { create :check_payment_method }
 
   background do
     @product = create(:product, name: 'Solidus hoodie')
@@ -117,7 +117,7 @@ RSpec.feature 'Checkout', :js, type: :system do
       # Need to do this now because the token stored in the DB is the encrypted version
       # The 'plain-text' version is sent in the email and there's one way to get that!
       reset_password_email = ActionMailer::Base.deliveries.first
-      token_url_regex = /\/user\/password\/edit\?reset_password_token=(.*)$/
+      token_url_regex = %r{/user/password/edit\?reset_password_token=(.*)$}
       token = token_url_regex.match(reset_password_email.body.to_s)[1]
 
       visit edit_spree_user_password_path(reset_password_token: token)

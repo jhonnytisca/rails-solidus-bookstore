@@ -39,11 +39,11 @@ class CreateSpreePromotionCodeBatch < ActiveRecord::Migration[5.0]
       )
     end
 
-    unless index_exists?(:spree_promotion_codes, :promotion_code_batch_id)
+    return if index_exists?(:spree_promotion_codes, :promotion_code_batch_id)
+
       add_index(
         :spree_promotion_codes,
         :promotion_code_batch_id
       )
-    end
   end
 end

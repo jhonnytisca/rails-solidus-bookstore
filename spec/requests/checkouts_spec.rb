@@ -63,10 +63,10 @@ RSpec.describe 'Checkouts', type: :request, with_signed_in_user: true do
     context "save successful" do
       def post_address
         patch update_checkout_path(state: "address",
-                                         order: {
-                                           bill_address_attributes: address_params,
-                                           use_billing: true
-                                         })
+                                   order: {
+                                     bill_address_attributes: address_params,
+                                     use_billing: true
+                                   })
       end
 
       let!(:payment_method) { create(:payment_method) }
@@ -94,11 +94,11 @@ RSpec.describe 'Checkouts', type: :request, with_signed_in_user: true do
 
           def post_persist_address
             patch update_checkout_path(state: "address",
-                                             order: {
-                                               bill_address_attributes: address_params,
-                                               use_billing: true
-                                             },
-                                             save_user_address: "1")
+                                       order: {
+                                         bill_address_attributes: address_params,
+                                         use_billing: true
+                                       },
+                                       save_user_address: "1")
           end
 
           it "calls persist order address on user" do
@@ -117,8 +117,12 @@ RSpec.describe 'Checkouts', type: :request, with_signed_in_user: true do
           let(:user) { create(:user_with_addresses) }
           let(:user_ship_address_attributes) { user.ship_address.attributes.except("created_at", "updated_at").compact }
           let(:user_bill_address_attributes) { user.bill_address.attributes.except("created_at", "updated_at").compact }
-          let(:order_ship_address_attributes) { order.reload.ship_address.attributes.except("created_at", "updated_at").compact }
-          let(:order_bill_address_attributes) { order.reload.bill_address.attributes.except("created_at", "updated_at").compact }
+          let(:order_ship_address_attributes) do
+ order.reload.ship_address.attributes.except("created_at", "updated_at").compact
+          end
+          let(:order_bill_address_attributes) do
+ order.reload.bill_address.attributes.except("created_at", "updated_at").compact
+          end
 
           it "tries to associate user addresses to order" do
             patch update_checkout_path(state: 'address', order: { email: 'test@email.com' })
@@ -409,7 +413,8 @@ RSpec.describe 'Checkouts', type: :request, with_signed_in_user: true do
 
           it "redirects the customer to the address checkout page with an error message" do
             patch update_checkout_path(state: "address", order: { bill_address_attributes: address_params })
-            error = I18n.t('spree.inventory_error_flash_for_insufficient_shipment_quantity', unavailable_items: order.products.first.name)
+            error = I18n.t('spree.inventory_error_flash_for_insufficient_shipment_quantity',
+                           unavailable_items: order.products.first.name)
             expect(flash[:error]).to eq(error)
             expect(response).to redirect_to(checkout_state_path(state: :address))
           end

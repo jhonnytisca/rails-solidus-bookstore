@@ -3,7 +3,8 @@
 # This migration comes from solidus_auth (originally 20101026184949)
 class CreateUsers < ActiveRecord::Migration[4.2]
   def up
-    unless table_exists?("spree_users")
+    return if table_exists?("spree_users")
+
       create_table "spree_users", force: true do |t|
         t.string "crypted_password", limit: 128
         t.string "salt", limit: 128
@@ -27,6 +28,5 @@ class CreateUsers < ActiveRecord::Migration[4.2]
         t.datetime "updated_at", null: false
         t.string "openid_identifier"
       end
-    end
   end
 end

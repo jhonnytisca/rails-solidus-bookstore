@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # This migration comes from spree (originally 20240821173341)
 class CreateSpreeRolesPermissionsInCore < ActiveRecord::Migration[7.0]
   def change

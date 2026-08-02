@@ -2,7 +2,7 @@
 
 # This migration comes from spree (originally 20250530102541)
 class AddAddressbookForeignKey < ActiveRecord::Migration[7.0]
-  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException]
+  FOREIGN_KEY_VIOLATION_ERRORS = %w[PG::ForeignKeyViolation Mysql2::Error SQLite3::ConstraintException].freeze
 
   def up
     # Uncomment the following code to remove orphaned records if this migration fails

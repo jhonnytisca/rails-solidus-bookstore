@@ -1,10 +1,12 @@
+# frozen_string_literal: true
+
 Rails.application.routes.draw do
-  mount SolidusAdmin::Engine, at: '/admin', constraints: ->(req) {
-    req.cookies['solidus_admin'] != 'false' &&
-    req.params['solidus_admin'] != 'false'
+  mount SolidusAdmin::Engine, at: "/admin", constraints: lambda { |req|
+    req.cookies["solidus_admin"] != "false" &&
+      req.params["solidus_admin"] != "false"
   }
-  mount SolidusStripe::Engine, at: '/solidus_stripe'
-  scope(path: '/') { draw :storefront }
+  mount SolidusStripe::Engine, at: "/solidus_stripe"
+  scope(path: "/") { draw :storefront }
   # This line mounts Solidus's routes at the root of your application.
   #
   # Unless you manually picked only a subset of Solidus components, this will mount routes for:
@@ -17,7 +19,7 @@ Rails.application.routes.draw do
   #
   # If you would like to change where this engine is mounted, simply change the :at option to something different.
   # We ask that you don't use the :as option here, as Solidus relies on it being the default of "spree"
-  mount Spree::Core::Engine, at: '/'
+  mount Spree::Core::Engine, at: "/"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

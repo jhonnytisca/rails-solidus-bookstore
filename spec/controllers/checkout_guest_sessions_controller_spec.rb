@@ -45,9 +45,9 @@ RSpec.describe CheckoutGuestSessionsController, type: :controller do
       # where address would be built in a before filter and then would be saved
       # when trying to update the email.
       it "doesn't create addresses" do
-        expect {
+        expect do
           subject
-        }.not_to change { Spree::Address.count }
+        end.not_to change { Spree::Address.count }
         expect(response).to redirect_to checkout_path
       end
     end
@@ -57,7 +57,7 @@ RSpec.describe CheckoutGuestSessionsController, type: :controller do
 
       it 'renders the registration view' do
         subject
-        expect(flash[:registration_error]).to eq I18n.t(:email_is_invalid, scope: [:errors, :messages])
+        expect(flash[:registration_error]).to eq I18n.t(:email_is_invalid, scope: %i[errors messages])
         expect(response).to render_template 'checkout_sessions/new'
       end
     end
