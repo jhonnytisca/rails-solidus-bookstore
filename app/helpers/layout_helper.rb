@@ -17,8 +17,9 @@ module LayoutHelper
     collection_actions: %w[index],
     allowed_parameters: %i[keywords page search taxon]
   )
+    format = Regexp.escape(params[:format].to_s)
     path_without_extension = request.path
-                                    .sub(/\.#{params[:format]}$/, "")
+                                    .sub(/\.#{format}$/, "")
                                     .sub(%r{/$}, "")
 
     href = "#{request.protocol}#{host}#{path_without_extension}"
